@@ -1,0 +1,305 @@
+{
+  "schemas": {
+    "contribution": {
+      "type": "object",
+      "required": ["type", "id", "timestamp", "contributor", "contribution", "reputation_gain", "signature"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "contribution"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^contrib-[0-9]{6,}$"
+        },
+        "timestamp": {
+          "type": "integer",
+          "description": "Unix timestamp"
+        },
+        "contributor": {
+          "type": "object",
+          "required": ["gpg_fingerprint", "public_key"],
+          "properties": {
+            "gpg_fingerprint": {
+              "type": "string",
+              "pattern": "^[A-F0-9]{40}$"
+            },
+            "public_key": {
+              "type": "string",
+              "description": "ASCII-armored PGP public key"
+            }
+          }
+        },
+        "contribution": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["merged_pr", "review", "issue", "documentation", "community"]
+            },
+            "pr_number": {"type": "integer"},
+            "git_commit": {"type": "string"},
+            "branch": {"type": "string"},
+            "stats": {
+              "type": "object",
+              "properties": {
+                "lines_added": {"type": "integer"},
+                "lines_deleted": {"type": "integer"},
+                "files_changed": {"type": "integer"},
+                "tests_added": {"type": "boolean"}
+              }
+            }
+          }
+        },
+        "reputation_gain": {
+          "type": "object",
+          "required": ["base_score", "quality_multiplier", "total"],
+          "properties": {
+            "base_score": {"type": "number"},
+            "quality_multiplier": {"type": "number"},
+            "total": {"type": "number"}
+          }
+        },
+        "verification": {
+          "type": "object",
+          "properties": {
+            "verified_by_nodes": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "git_verified": {"type": "boolean"},
+            "signature_verified": {"type": "boolean"}
+          }
+        },
+        "signature": {
+          "type": "string",
+          "description": "ASCII-armored PGP signature"
+        }
+      }
+    },
+
+    "contributor_state": {
+      "type": "object",
+      "required": ["identity", "contributions", "computed_scores", "state_hash", "last_updated"],
+      "properties": {
+        "identity": {
+          "type": "object",
+          "required": ["gpg_fingerprint", "public_key", "verified", "first_contribution"],
+          "properties": {
+            "gpg_fingerprint": {"type": "string", "pattern": "^[A-F0-9]{40}$"},
+            "public_key": {"type": "string"},
+            "verified": {"type": "boolean"},
+            "first_contribution": {"type": "integer"}
+          }
+        },
+        "contributions": {
+          "type": "object",
+          "properties": {
+            "merged_prs_count": {"type": "integer"},
+            "merged_lines_total": {"type": "integer"},
+            "tests_merged": {"type": "integer"},
+            "critical_fixes_merged": {"type": "integer"},
+            "reviews_on_merged_prs": {"type": "integer"},
+            "substantive_review_comments": {"type": "integer"},
+            "bugs_caught_in_review": {"type": "integer"},
+            "valid_bug_reports": {"type": "integer"},
+            "merged_documentation_commits": {"type": "integer"}
+          }
+        },
+        "quality_metrics": {
+          "type": "object",
+          "properties": {
+            "reverted_prs": {"type": "integer"},
+            "breaking_changes": {"type": "integer"},
+            "security_contributions": {"type": "integer"},
+            "quality_multiplier": {"type": "number"}
+          }
+        },
+        "activity": {
+          "type": "object",
+          "properties": {
+            "last_contribution": {"type": "integer"},
+            "days_active": {"type": "integer"},
+            "contribution_regularity": {"type": "number"},
+            "activity_types_count": {"type": "integer"}
+          }
+        },
+        "behavior": {
+          "type": "object",
+          "properties": {
+            "total_votes": {"type": "integer"},
+            "votes_with_majority": {"type": "integer"},
+            "vote_correlation_score": {"type": "number"},
+            "helpful_votes_received": {"type": "integer"},
+            "unique_collaborators": {"type": "integer"}
+          }
+        },
+        "computed_scores": {
+          "type": "object",
+          "required": ["accepted_work_score", "trust_score", "decay_factor", "current_voting_power"],
+          "properties": {
+            "accepted_work_score": {"type": "number"},
+            "trust_score": {"type": "number"},
+            "decay_factor": {"type": "number"},
+            "current_voting_power": {"type": "number"}
+          }
+        },
+        "state_hash": {"type": "string"},
+        "last_updated": {"type": "integer"}
+      }
+    },
+
+    "proposal": {
+      "type": "object",
+      "required": ["id", "status", "created_at", "author", "proposal", "voting", "signature"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^proposal-[0-9]{6,}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["voting", "approved", "rejected", "expired"]
+        },
+        "created_at": {"type": "integer"},
+        "author": {
+          "type": "object",
+          "required": ["gpg_fingerprint", "voting_power_at_creation"],
+          "properties": {
+            "gpg_fingerprint": {"type": "string", "pattern": "^[A-F0-9]{40}$"},
+            "voting_power_at_creation": {"type": "number"}
+          }
+        },
+        "proposal": {
+          "type": "object",
+          "required": ["title", "description", "git_branch"],
+          "properties": {
+            "title": {"type": "string", "maxLength": 200},
+            "description": {"type": "string"},
+            "git_branch": {"type": "string"},
+            "git_commits": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "affected_files": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "lines_changed": {"type": "integer"},
+            "proposal_type": {
+              "type": "string",
+              "enum": ["standard", "security", "governance", "emergency"]
+            }
+          }
+        },
+        "voting": {
+          "type": "object",
+          "required": ["period_start", "period_end", "approval_threshold"],
+          "properties": {
+            "period_start": {"type": "integer"},
+            "period_end": {"type": "integer"},
+            "approval_threshold": {"type": "number"},
+            "votes_for": {"type": "number"},
+            "votes_against": {"type": "number"},
+            "total_voting_power_cast": {"type": "number"},
+            "unique_voters": {"type": "integer"}
+          }
+        },
+        "state_snapshots": {
+          "type": "object",
+          "properties": {
+            "contributor_state_hash": {"type": "string"},
+            "merkle_root": {"type": "string"}
+          }
+        },
+        "ipfs_backup": {"type": "string"},
+        "signature": {"type": "string"}
+      }
+    },
+
+    "vote": {
+      "type": "object",
+      "required": ["proposal_id", "voter", "vote", "verification", "signature"],
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "pattern": "^proposal-[0-9]{6,}$"
+        },
+        "voter": {
+          "type": "object",
+          "required": ["gpg_fingerprint"],
+          "properties": {
+            "gpg_fingerprint": {"type": "string", "pattern": "^[A-F0-9]{40}$"},
+            "public_key_hash": {"type": "string"}
+          }
+        },
+        "vote": {
+          "type": "object",
+          "required": ["value", "timestamp", "voting_power"],
+          "properties": {
+            "value": {
+              "type": "integer",
+              "enum": [1, -1]
+            },
+            "timestamp": {"type": "integer"},
+            "voting_power": {
+              "type": "object",
+              "required": ["accepted_work", "trust_score", "decay_factor", "effective_power"],
+              "properties": {
+                "accepted_work": {"type": "number"},
+                "trust_score": {"type": "number"},
+                "decay_factor": {"type": "number"},
+                "effective_power": {"type": "number"}
+              }
+            }
+          }
+        },
+        "verification": {
+          "type": "object",
+          "required": ["state_snapshot", "nonce"],
+          "properties": {
+            "state_snapshot": {"type": "string"},
+            "nonce": {"type": "string"}
+          }
+        },
+        "signature": {"type": "string"}
+      }
+    },
+
+    "system_state": {
+      "type": "object",
+      "required": ["timestamp", "state_hash", "contributors", "proposals", "statistics"],
+      "properties": {
+        "timestamp": {"type": "integer"},
+        "state_hash": {"type": "string"},
+        "previous_state_hash": {"type": "string"},
+        "contributors": {
+          "type": "object",
+          "properties": {
+            "total_count": {"type": "integer"},
+            "active_count": {"type": "integer"},
+            "total_voting_power": {"type": "number"}
+          }
+        },
+        "proposals": {
+          "type": "object",
+          "properties": {
+            "active_count": {"type": "integer"},
+            "completed_count": {"type": "integer"},
+            "total_count": {"type": "integer"}
+          }
+        },
+        "statistics": {
+          "type": "object",
+          "properties": {
+            "total_contributions": {"type": "integer"},
+            "total_votes_cast": {"type": "integer"},
+            "average_participation_rate": {"type": "number"}
+          }
+        },
+        "merkle_root": {"type": "string"}
+      }
+    }
+  }
+}

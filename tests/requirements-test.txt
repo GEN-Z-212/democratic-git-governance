@@ -1,0 +1,51 @@
+# Test Dependencies for Democratic Git Governance
+# Install with: pip install -r requirements-test.txt
+
+# Core testing framework
+pytest==8.4.2
+pytest-cov==6.0.0
+pytest-xdist==3.6.1              # Parallel test execution
+pytest-timeout==2.3.1             # Test timeouts
+pytest-mock==3.14.0               # Mocking support
+pytest-asyncio==0.24.0            # Async test support
+
+# Property-based testing and fuzzing
+hypothesis==6.122.3               # Property-based testing
+faker==33.1.0                     # Fake data generation
+
+# Time mocking
+freezegun==1.5.1                  # Time/date mocking
+python-dateutil==2.9.0.post0      # Date utilities
+pytz==2024.2                      # Timezone support
+
+# Performance testing
+pytest-benchmark==5.1.0           # Performance benchmarks
+memory-profiler==0.61.0           # Memory profiling
+psutil==6.1.1                     # System resource monitoring
+
+# HTTP/Network mocking
+responses==0.25.3                 # HTTP response mocking
+requests-mock==1.12.1             # Requests library mocking
+
+# Code quality
+pytest-flake8==1.2.2              # Linting
+pytest-mypy==0.10.3               # Type checking
+black==24.10.0                    # Code formatting
+
+# Coverage reporting
+coverage[toml]==7.6.9             # Coverage measurement
+pytest-html==4.1.1                # HTML test reports
+
+# Security testing
+bandit==1.8.0                     # Security linting
+safety==3.2.11                    # Dependency security check
+
+# Chaos engineering
+chaoslib==1.45.0                  # Chaos engineering primitives
+
+# Git testing
+GitPython==3.1.43                 # Git repository manipulation
+
+# Mocking and test utilities
+factory-boy==3.3.1                # Test data factories
+mimesis==19.1.0                   # Advanced fake data

@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0.0",
+  "governance_name": "Democratic Git Governance",
+  "description": "Decentralized democratic governance system for collaborative software development",
+
+  "genesis": {
+    "timestamp": "2025-10-18T00:00:00Z",
+    "initial_state_hash": "genesis",
+    "founding_principle": "Every merged contribution earns voting power. No contributions = no voting power."
+  },
+
+  "voting_thresholds": {
+    "standard_changes": 0.60,
+    "security_changes": 0.75,
+    "governance_changes": 0.80,
+    "emergency_fixes": 0.50
+  },
+
+  "proposal_periods": {
+    "small_changes_min_days": 3,
+    "medium_changes_min_days": 7,
+    "large_changes_min_days": 14,
+    "security_changes_min_days": 7,
+    "lines_small_threshold": 100,
+    "lines_large_threshold": 1000
+  },
+
+  "participation_requirements": {
+    "minimum_voting_power_percentage": 0.10,
+    "minimum_trust_score_to_vote": 0.50,
+    "emergency_brake_opposition_percentage": 0.30,
+    "emergency_brake_hours": 6
+  },
+
+  "reputation_config": {
+    "contribution_scores": {
+      "merged_pr_base": 10,
+      "min_lines_for_pr_base": 50,
+      "lines_per_point": 0.01,
+      "max_lines_per_pr": 500,
+      "tests_bonus": 5,
+      "critical_bug_fix": 20,
+      "security_improvement": 30,
+      "review_base": 5,
+      "review_base_for_simple": 1,
+      "substantive_comment": 2,
+      "bug_caught_in_review": 15,
+      "helpful_review": 1,
+      "bug_report_confirmed": 8,
+      "bug_report_with_reproduction": 3,
+      "feature_request_implemented": 10,
+      "issue_triage": 3,
+      "documentation_commit": 7,
+      "tutorial_creation": 15,
+      "translation": 5,
+      "support_answer": 3,
+      "mentoring": 10,
+      "community_event": 20
+    },
+
+    "quality_metrics": {
+      "revert_penalty": 0.5,
+      "breaking_change_penalty": 0.3,
+      "security_bonus": 0.5,
+      "low_quality_pr_threshold": 20,
+      "low_quality_penalty": 0.5,
+      "min_multiplier": 0.3,
+      "max_multiplier": 1.5
+    },
+
+    "review_quality_config": {
+      "min_substantive_ratio": 0.30,
+      "low_substantive_ratio_threshold": 0.20,
+      "substantive_ratio_penalty": 0.6
+    },
+
+    "voting_power_limits": {
+      "maximum_individual_power": 10000.0,
+      "minimum_established_power": 0.1,
+      "minimum_prs_for_established": 5,
+      "minimum_trust_for_established": 0.8,
+      "newbie_days_threshold": 30
+    },
+
+    "decay_config": {
+      "grace_period_days": 60,
+      "decay_rate_per_day": 0.005,
+      "minimum_decay_factor": 0.2
+    }
+  },
+
+  "trust_score_config": {
+    "red_flags": {
+      "vote_to_contribution_severe": 10,
+      "vote_to_contribution_moderate": 5,
+      "agreement_rate_too_high": 0.95,
+      "agreement_rate_too_low": 0.20,
+      "low_activity_diversity_threshold": 2,
+      "correlation_severe": 0.90,
+      "correlation_moderate": 0.85,
+      "timing_entropy_threshold": 2.5,
+      "reputation_velocity_multiplier": 4.0,
+      "review_to_contribution_severe": 50,
+      "low_substantive_review_ratio": 0.20,
+      "low_pr_quality_ratio": 0.50,
+      "vote_pattern_anomaly_threshold": 0.70
+    },
+
+    "penalties": {
+      "vote_spam_severe": 0.5,
+      "vote_spam_moderate": 0.7,
+      "agreement_anomaly": 0.6,
+      "low_diversity": 0.8,
+      "correlation_severe": 0.2,
+      "correlation_moderate": 0.5,
+      "timing_regular": 0.7,
+      "rapid_reputation": 0.7,
+      "review_spam": 0.6,
+      "low_review_quality": 0.7,
+      "low_pr_quality": 0.7,
+      "vote_pattern_anomaly": 0.6
+    },
+
+    "green_flags": {
+      "long_term_days": 180,
+      "long_term_regularity": 0.6,
+      "peer_recognition_ratio": 0.5,
+      "diverse_collaborators": 10
+    },
+
+    "bonuses": {
+      "long_term_participation": 1.2,
+      "peer_recognition": 1.15,
+      "diverse_collaboration": 1.1,
+      "proof_of_personhood": 1.3
+    },
+
+    "limits": {
+      "min_trust_score": 0.1,
+      "max_trust_score": 1.5
+    }
+  },
+
+  "mirrors": [
+    {
+      "name": "primary",
+      "type": "github",
+      "url": "https://github.com/your-org/governance.git",
+      "enabled": true,
+      "priority": 1
+    },
+    {
+      "name": "secondary",
+      "type": "gitlab",
+      "url": "https://gitlab.com/your-org/governance.git",
+      "enabled": true,
+      "priority": 2
+    },
+    {
+      "name": "tertiary",
+      "type": "self-hosted",
+      "url": "https://git.your-domain.org/governance.git",
+      "enabled": true,
+      "priority": 3
+    }
+  ],
+
+  "gossip_nodes": [
+    {
+      "node_id": "node-1",
+      "location": "primary",
+      "endpoint": "https://node1.your-domain.org:8080",
+      "enabled": true
+    },
+    {
+      "node_id": "node-2",
+      "location": "secondary",
+      "endpoint": "https://node2.your-domain.org:8080",
+      "enabled": true
+    },
+    {
+      "node_id": "node-3",
+      "location": "tertiary",
+      "endpoint": "https://node3.your-domain.org:8080",
+      "enabled": true
+    }
+  ],
+
+  "security": {
+    "minimum_gpg_key_bits": 2048,
+    "required_key_capabilities": ["sign"],
+    "signature_verification_required": true,
+    "nonce_required": true,
+    "state_snapshot_required": true,
+    "max_proposal_size_bytes": 10485760,
+    "max_vote_size_bytes": 102400,
+    "max_proposals_per_hour": 10,
+    "max_votes_per_hour": 100,
+    "rate_limit_enabled": true,
+    "rate_limit_requests_per_minute": 60,
+    "rate_limit_burst": 100
+  },
+
+  "ipfs": {
+    "enabled": true,
+    "gateway": "https://ipfs.io",
+    "api_endpoint": "http://127.0.0.1:5001",
+    "pin_proposals": true,
+    "pin_votes": false,
+    "note": "SECURITY: IPFS provides immutable backup storage. Requires: ipfs daemon running. To disable, set enabled to false."
+  },
+
+  "peer_network_security": {
+    "mtls_enabled": false,
+    "mtls_config": {
+      "cert_file": "",
+      "key_file": "",
+      "ca_cert": "",
+      "verify_peer_certificates": true,
+      "minimum_tls_version": "TLSv1.3"
+    },
+    "note": "PRODUCTION: Set mtls_enabled to true and configure certificates. See SECURITY_PRODUCTION.md"
+  },
+
+  "verification": {
+    "proof_of_humanity": {
+      "enabled": false,
+      "rpc_endpoint": "",
+      "contract_address": "0xC5E9dDebb09Cd64DfaCab4011A0D5cEDaf7c9BDb",
+      "note": "Ethereum mainnet PoH contract. Requires Web3 integration."
+    },
+    "brightid": {
+      "enabled": false,
+      "api_endpoint": "https://api.brightid.org",
+      "app_id": "",
+      "note": "Register your app at https://apps.brightid.org/"
+    },
+    "gitcoin_passport": {
+      "enabled": false,
+      "api_key": "",
+      "api_endpoint": "https://api.scorer.gitcoin.co",
+      "min_score": 15.0,
+      "note": "Gitcoin Passport API. Request access at passport.gitcoin.co"
+    }
+  }
+}
