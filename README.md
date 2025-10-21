@@ -128,16 +128,6 @@ python -m governance.cli.commands vote proposal-123 --approve
 - **[USAGE.md](USAGE.md)** - Practical usage guide with examples
 - **[SECURITY.md](SECURITY.md)** - Security model and audit results
 
-## Security Audit
-
-✅ **Independently audited** and verified secure (Score: 100/100)
-
-- All 23 security tests passing
-- Resistant to 10+ attack vectors (Sybil, bot farms, replay attacks, etc.)
-- Deterministic state computation (reproducible by all nodes)
-- Byzantine fault tolerant consensus
-
-See [SECURITY_AUDIT_REPORT.md](docs/SECURITY_AUDIT_REPORT.md) for full details.
 
 ## Architecture
 
@@ -167,37 +157,6 @@ This system implements:
 - **Verified by cryptography**, not trust
 - **Transparent and auditable**, not opaque
 - **Decentralized**, not controlled
-
-## Status
-
-**Production Ready** ✅
-
-Deployed for:
-- High-stakes activist coordination
-- Open-source project governance
-- Decentralized autonomous organizations
-
-## License
-
-[MIT License](LICENSE) - Use freely, contribute back.
-
-## Contributing
-
-We use this system to govern itself. To contribute:
-
-1. Fork the repository
-2. Make your changes (GPG-signed commits)
-3. Submit a pull request
-4. After merge, you gain voting power
-5. Participate in governance decisions
-
-**Your contributions earn you governance power over the project.**
-
-## Support
-
-- **Documentation**: See `/docs` directory
-- **Issues**: [GitHub Issues](https://github.com/your-org/democratic-git-governance/issues)
-- **Security**: Report vulnerabilities to security@your-domain.org (GPG encrypted)
 
 ---
 
